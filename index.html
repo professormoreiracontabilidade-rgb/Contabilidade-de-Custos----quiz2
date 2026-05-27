@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Premium - Contabilidade de Custos</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#061a40;
+overflow:hidden;
+}
+
+.app{
+max-width:430px;
+margin:auto;
+height:100vh;
+overflow:hidden;
+}
+
+.slider{
+display:flex;
+height:100vh;
+transition:.45s;
+}
+
+.slide{
+min-width:100%;
+height:100vh;
+overflow-y:auto;
+padding:16px;
+}
+
+.card{
+background:#fff;
+border-radius:22px;
+padding:18px;
+box-shadow:0 8px 25px rgba(0,0,0,.35);
+}
+
+.header{
+background:#8B0000;
+color:white;
+padding:14px;
+border-radius:16px;
+text-align:center;
+margin-bottom:15px;
+}
+
+.header h1{
+font-size:26px;
+}
+
+.banca{
+background:#c1121f;
+padding:10px;
+border-radius:12px;
+margin-top:10px;
+font-size:16px;
+font-weight:bold;
+line-height:1.5;
+}
+
+.questao{
+font-size:20px;
+font-weight:bold;
+line-height:1.6;
+margin:18px 0;
+}
+
+.opcao{
+background:#edf2fb;
+border:2px solid #d0d7e2;
+border-radius:15px;
+padding:15px;
+margin:12px 0;
+font-size:19px;
+font-weight:bold;
+line-height:1.5;
+cursor:pointer;
+transition:.3s;
+}
+
+.opcao:hover{
+transform:scale(1.01);
+}
+
+.correct{
+background:#1faa59!important;
+color:white;
+}
+
+.wrong{
+background:#d90429!important;
+color:white;
+}
+
+.nav{
+display:flex;
+gap:8px;
+margin-top:20px;
+}
+
+button{
+border:none;
+border-radius:14px;
+padding:15px;
+font-size:18px;
+font-weight:bold;
+color:white;
+cursor:pointer;
+}
+
+.prev{
+background:#6c757d;
+flex:1;
+}
+
+.next{
+background:#0d6efd;
+flex:1;
+}
+
+.restart{
+background:#d90429;
+flex:1;
+}
+
+.whats{
+background:#25d366;
+width:100%;
+margin-top:18px;
+}
+
+.topbar{
+background:#02132e;
+padding:12px;
+border-radius:16px;
+margin-bottom:15px;
+}
+
+.timer{
+background:#0d6efd;
+padding:10px;
+border-radius:12px;
+text-align:center;
+font-size:20px;
+font-weight:bold;
+color:white;
+}
+
+.scoreBox{
+display:flex;
+gap:10px;
+margin:12px 0;
+}
+
+.score{
+flex:1;
+padding:12px;
+border-radius:14px;
+text-align:center;
+font-size:18px;
+font-weight:bold;
+color:white;
+}
+
+.acertos{
+background:#1faa59;
+}
+
+.erros{
+background:#d90429;
+}
+
+.progress{
+width:100%;
+height:18px;
+background:#cfd8dc;
+border-radius:20px;
+overflow:hidden;
+margin:15px 0;
+}
+
+.progressBar{
+height:100%;
+width:0%;
+background:#25b85a;
+transition:.4s;
+}
+
+.resultadoFinal{
+background:#edf2fb;
+padding:20px;
+border-radius:18px;
+margin-top:20px;
+text-align:center;
+}
+
+.resultadoFinal h2{
+font-size:30px;
+margin-bottom:15px;
+color:#8B0000;
+}
+
+.resultadoFinal p{
+font-size:22px;
+font-weight:bold;
+line-height:1.7;
+}
+
+.rodape{
+text-align:center;
+color:#8B0000;
+font-weight:bold;
+border-top:2px solid #ddd;
+margin-top:25px;
+padding-top:12px;
+line-height:1.5;
+}
+
+.inicio{
+text-align:center;
+color:white;
+}
+
+.inicio h1{
+font-size:34px;
+margin:25px 0 10px;
+}
+
+.inicio h2{
+font-size:28px;
+color:#ffd60a;
+margin-bottom:20px;
+}
+
+.inicio input{
+width:100%;
+padding:16px;
+border-radius:14px;
+border:none;
+font-size:18px;
+margin:20px 0;
+}
+
+.start{
+background:#d90429;
+width:100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+<div class="slider" id="slider"></div>
+</div>
+
+<script>
+
+const perguntas = [
+
+{
+banca:"FGV - AF (SEFAZ PR)/SEFAZ PR/2025",
+texto:`Uma sociedade empresária iniciou suas atividades em 01/03/2025. No primeiro bimestre de 2025, a sociedade empresária incorreu nos seguintes gastos:<br><br>
+• Compra à vista de móveis e utensílios: R$ 50.000,00.<br>
+• Pagamento do aluguel: R$ 4.000,00.<br>
+• Compra de material de escritório: R$ 20.000,00.<br>
+• Festa de inauguração: R$ 40.000,00.<br>
+• Multa por barulho: R$ 5.000,00.<br><br>
+
+Assinale a opção que indica o valor considerado como Investimento.`,
+alts:[
+"R$ 50.000,00.",
+"R$ 70.000,00.",
+"R$ 110.000,00.",
+"R$ 114.000,00.",
+"R$ 119.000,00."
+],
+gab:"B"
+},
+
+{
+banca:"Instituto Consulplan - HEMOBRÁS/2025",
+texto:`Levando em conta a diferenciação entre custos e despesas, pode-se considerar que o aluguel da fábrica, aluguel administrativo, salário operacional, salário administrativo e depreciação são respectivamente:`,
+alts:[
+"Custo; custo; despesa; despesa; e custo.",
+"Custo; despesa; custo; despesa; e custo.",
+"Despesa; custo; despesa; custo; e despesa.",
+"Despesa; custo; custo; despesa; e despesa."
+],
+gab:"B"
+},
+
+{
+banca:"FADESP - UNIFESSPA/2025",
+texto:`I. Energia elétrica industrial.<br>
+II. Compra de matéria-prima para estoque.<br>
+III. Fretes sobre produtos vendidos.<br><br>
+
+Representam respectivamente:`,
+alts:[
+"despesa, custo e investimento.",
+"custo, investimento e despesa.",
+"investimento, custo e despesa.",
+"despesa, investimento e custo.",
+"custo, despesa e investimento."
+],
+gab:"B"
+},
+
+{
+banca:"Legalle - SAMAE/2025",
+texto:`Na contabilidade de custos, os gastos relativos ao consumo de bens ou serviços para geração de receitas e os gastos ativados por benefícios futuros são classificados respectivamente como:`,
+alts:[
+"Custos e Desembolsos.",
+"Despesas e Investimentos.",
+"Desembolsos e Despesas.",
+"Receitas e Despesas.",
+"Custos e Investimentos."
+],
+gab:"B"
+},
+
+{
+banca:"ADM&TEC - Pref João Alfredo/2025",
+texto:`Selecione o procedimento que melhor reflete a utilização de centros de custos em uma indústria:`,
+alts:[
+"Lançar todas as despesas em uma única conta.",
+"Agrupar gastos específicos por departamentos ou processos.",
+"Pulverizar custos sem critério.",
+"Executar apenas cálculos globais."
+],
+gab:"B"
+},
+
+{
+banca:"FGV - CFC/2025",
+texto:`Tomando por base as terminologias na contabilidade de custos, assinale a afirmativa correta.`,
+alts:[
+"Os gastos representam a compra de um produto ou serviço capaz de gerar dispêndio financeiro.",
+"Os custos representam o pagamento dos gastos.",
+"As despesas são utilizadas na constituição de bens industriais.",
+"As perdas já estão incluídas no custo do produto."
+],
+gab:"A"
+},
+
+{
+banca:"Legalle - SAMAE/2025",
+texto:`Na terminologia da contabilidade de custos, os gastos não usados na atividade produtiva e realizados com finalidade de obtenção de receita são:`,
+alts:[
+"Investimentos.",
+"Despesas.",
+"Desembolsos.",
+"Custos.",
+"Perdas normais."
+],
+gab:"B"
+},
+
+{
+banca:"QUADRIX - CORE RS/2025",
+texto:`As despesas operacionais anuais correspondem a qual percentual do total das despesas?`,
+alts:[
+"55%.",
+"42%.",
+"33,33%.",
+"22,33%.",
+"15%."
+],
+gab:"E"
+},
+
+{
+banca:"Instituto AOCP - UFABC/2025",
+texto:`Sobre classificação de custos, assinale a correta.`,
+alts:[
+"I, II e III.",
+"Apenas I e II.",
+"Apenas I e III.",
+"Apenas II e III.",
+"Apenas III."
+],
+gab:"E"
+},
+
+{
+banca:"FAFIPA - Pref Carambeí/2025",
+texto:`Assinale a alternativa que apresenta a principal distinção da Contabilidade de Custos em relação à Contabilidade Geral.`,
+alts:[
+"A Contabilidade de Custos contabiliza os custos por função ou área interna.",
+"A Contabilidade de Custos não registra despesas administrativas.",
+"O custo real é baseado em estimativa.",
+"A Contabilidade de Custos foca apenas em custos diretos.",
+"A Contabilidade Geral contabiliza custos por função."
+],
+gab:"A"
+}
+
+];
+
+let respostas={};
+let acertos=0;
+let erros=0;
+let segundos=0;
+let minutos=0;
+
+function letra(i){
+return String.fromCharCode(65+i);
+}
+
+function montar(){
+
+const slider=document.getElementById("slider");
+
+slider.innerHTML=`
+<div class="slide">
+<div class="card inicio">
+
+<h1>📚 QUIZ PREMIUM</h1>
+
+<h2>Contabilidade de Custos</h2>
+
+<p style="font-size:21px;line-height:1.6">
+Questões 11 a 20<br><br>
+FGV/CFC • Mentoria Professor Moreira
+</p>
+
+<input id="nomeAluno" placeholder="Digite seu nome">
+
+<button class="start" onclick="ir(1)">
+🚀 COMEÇAR
+</button>
+
+<div class="rodape">
+Curso de Contabilidade Professor Moreira<br>
+WhatsApp 61 - 985323574
+</div>
+
+</div>
+</div>`;
+
+perguntas.forEach((q,idx)=>{
+
+slider.innerHTML+=`
+
+<div class="slide">
+<div class="card">
+
+<div class="topbar">
+<div class="timer">
+⏰ <span class="tempo">00:00</span>
+</div>
+</div>
+
+<div class="scoreBox">
+
+<div class="score acertos">
+✅ Acertos: <span class="placarAcertos">0</span>
+</div>
+
+<div class="score erros">
+❌ Erros: <span class="placarErros">0</span>
+</div>
+
+</div>
+
+<div class="progress">
+<div class="progressBar"></div>
+</div>
+
+<div class="header">
+
+<h1>QUESTÃO ${idx+11}</h1>
+
+<div class="banca">
+${q.banca}
+</div>
+
+</div>
+
+<div class="questao">
+${idx+11}) ${q.texto}
+</div>
+
+${q.alts.map((a,i)=>`
+<div class="opcao" onclick="responder(this,${idx},'${letra(i)}')">
+${letra(i)}) ${a}
+</div>
+`).join("")}
+
+${idx===perguntas.length-1?`
+
+<div class="resultadoFinal">
+
+<h2>🏆 RESULTADO FINAL</h2>
+
+<p>
+✅ Acertos: <span id="finalAcertos">0</span><br>
+❌ Erros: <span id="finalErros">0</span><br>
+📊 Aproveitamento: <span id="percentualFinal">0%</span>
+</p>
+
+</div>
+
+<button class="whats" onclick="enviarWhats()">
+📲 ENVIAR RESULTADO PARA O WHATSAPP
+</button>
+
+`:""}
+
+<div class="nav">
+
+${idx>0?`
+<button class="prev" onclick="ir(${idx})">
+⬅
+</button>
+`:""}
+
+<button class="restart" onclick="location.reload()">
+🔄
+</button>
+
+${idx<perguntas.length-1?`
+<button class="next" onclick="ir(${idx+2})">
+➡
+</button>
+`:""}
+
+</div>
+
+<div class="rodape">
+Curso de Contabilidade Professor Moreira<br>
+WhatsApp 61 - 985323574
+</div>
+
+</div>
+</div>
+`;
+
+});
+
+}
+
+function ir(n){
+document.getElementById("slider").style.transform=`translateX(-${n*100}%)`;
+}
+
+function responder(el,idx,resp){
+
+if(respostas[idx]) return;
+
+respostas[idx]=resp;
+
+const opcoes=el.parentElement.querySelectorAll(".opcao");
+
+opcoes.forEach((o,i)=>{
+
+o.style.pointerEvents="none";
+
+if(letra(i)===perguntas[idx].gab){
+o.classList.add("correct");
+}
+
+});
+
+if(resp!==perguntas[idx].gab){
+
+el.classList.add("wrong");
+erros++;
+
+}else{
+
+acertos++;
+
+}
+
+atualizarPlacar();
+
+}
+
+function atualizarPlacar(){
+
+document.querySelectorAll(".placarAcertos").forEach(a=>{
+a.innerText=acertos;
+});
+
+document.querySelectorAll(".placarErros").forEach(e=>{
+e.innerText=erros;
+});
+
+let respondidas=acertos+erros;
+
+let progresso=(respondidas/perguntas.length)*100;
+
+document.querySelectorAll(".progressBar").forEach(p=>{
+p.style.width=progresso+"%";
+});
+
+let perc=((acertos/perguntas.length)*100).toFixed(0);
+
+if(document.getElementById("finalAcertos")){
+
+document.getElementById("finalAcertos").innerText=acertos;
+
+document.getElementById("finalErros").innerText=erros;
+
+document.getElementById("percentualFinal").innerText=perc+"%";
+
+}
+
+}
+
+function enviarWhats(){
+
+let nome=document.getElementById("nomeAluno")?.value || "Aluno";
+
+let perc=((acertos/perguntas.length)*100).toFixed(0);
+
+let texto=`Olá, Professor Moreira!%0A%0A`;
+
+texto+=`Segue meu resultado do Quiz:%0A`;
+
+texto+=`Aluno: ${nome}%0A%0A`;
+
+perguntas.forEach((q,i)=>{
+
+let r=respostas[i] || "Não respondeu";
+
+texto+=`Questão ${i+11}: marquei ${r} | gabarito ${q.gab}%0A`;
+
+});
+
+texto+=`%0A✅ Acertos: ${acertos}`;
+
+texto+=`%0A❌ Erros: ${erros}`;
+
+texto+=`%0A📊 Aproveitamento: ${perc}%25`;
+
+texto+=`%0A⏰ Tempo: ${formatarTempo()}`;
+
+window.open(`https://wa.me/5561985323574?text=${texto}`,"_blank");
+
+}
+
+function formatarTempo(){
+
+let min=minutos<10?"0"+minutos:minutos;
+
+let seg=segundos<10?"0"+segundos:segundos;
+
+return `${min}:${seg}`;
+
+}
+
+setInterval(()=>{
+
+segundos++;
+
+if(segundos===60){
+
+segundos=0;
+minutos++;
+
+}
+
+document.querySelectorAll(".tempo").forEach(t=>{
+t.innerText=formatarTempo();
+});
+
+},1000);
+
+montar();
+
+</script>
+
+</body>
+</html>
